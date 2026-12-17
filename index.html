@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star of My Christmas ✨ | For Raiza</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Playfair Display, and Caveat for handwritten letter feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF8F0',
+            blush: '#FDE8E8',
+            berry: '#C0394D',
+            berryDark: '#9B2839',
+            gold: '#D9A441',
+            goldLight: '#F6E2A6',
+            pine: '#2F5241',
+            cocoa: '#4A3735',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base festive background with subtle warm radial glow */
+    body {
+      background: radial-gradient(circle at top, #fff5eb 0%, #fce8e6 50%, #f5dcd8 100%);
+      color: #4A3735;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Falling Snow Canvas */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Confetti Canvas (for celebration burst) */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Fairy Lights String at Top */
+    .fairy-wire {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      pointer-events: none;
+      z-index: 10;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 1rem;
+    }
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      top: 8px;
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 2px;
+      width: 6px;
+      height: 5px;
+      background: #4A3735;
+      border-radius: 2px;
+    }
+    .bulb:nth-child(3n+1) {
+      background: #FDE047;
+      box-shadow: 0 0 12px 3px rgba(253, 224, 71, 0.75);
+      animation-delay: 0s;
+    }
+    .bulb:nth-child(3n+2) {
+      background: #FB7185;
+      box-shadow: 0 0 12px 3px rgba(251, 113, 133, 0.7);
+      animation-delay: 0.8s;
+    }
+    .bulb:nth-child(3n) {
+      background: #FCD34D;
+      box-shadow: 0 0 12px 3px rgba(252, 211, 77, 0.75);
+      animation-delay: 1.6s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+
+    /* Glassmorphic Cozy Card */
+    .cozy-card {
+      background: rgba(255, 251, 246, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(217, 164, 65, 0.35);
+      box-shadow: 0 20px 50px -12px rgba(155, 40, 57, 0.16), 0 4px 16px rgba(217, 164, 65, 0.12);
+    }
+
+    /* Stage Transition Animations */
+    .stage-panel {
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-hidden {
+      display: none !important;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+    }
+    .stage-active {
+      display: block;
+      animation: fadeSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Shake Animation for Wrong Login */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    /* SVG Cat & Character Animations */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    @keyframes floatSparkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.8) translateY(0px); }
+      50% { opacity: 1; transform: scale(1.15) translateY(-5px); }
+    }
+    @keyframes happyJump {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-12px) rotate(-2deg); }
+      50% { transform: translateY(0) rotate(0deg); }
+      75% { transform: translateY(-9px) rotate(2deg); }
+    }
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    .cat-bob { animation: gentleBob 3.6s ease-in-out infinite; }
+    .cat-blink { transform-origin: center 142px; animation: blink 4.2s infinite; }
+    .sparkle-1 { animation: floatSparkle 2.3s infinite ease-in-out; }
+    .sparkle-2 { animation: floatSparkle 2.8s infinite ease-in-out 0.6s; }
+    .sparkle-3 { animation: floatSparkle 2.1s infinite ease-in-out 1.2s; }
+    .happy-jump { animation: happyJump 1.6s ease-in-out infinite; }
+    .wave-arm { transform-origin: 146px 145px; animation: waveArm 0.7s ease-in-out infinite; }
+
+    /* Answer Pill Buttons */
+    .yes-btn {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .yes-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 22px -6px rgba(192, 57, 77, 0.35);
+    }
+    .yes-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Interactive Envelope Styles */
+    .envelope-wrapper {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .envelope-container {
+      position: relative;
+      width: 300px;
+      height: 196px;
+      margin: 0 auto;
+      background: #E8C9A1;
+      border-radius: 10px;
+      box-shadow: 0 16px 35px rgba(74, 55, 53, 0.18);
+      transition: transform 0.35s ease;
+    }
+    @media (min-width: 640px) {
+      .envelope-container {
+        width: 340px;
+        height: 220px;
+      }
+    }
+    .envelope-wrapper:hover .envelope-container:not(.is-open) {
+      transform: translateY(-4px) scale(1.02);
+    }
+    /* Envelope inner letter preview peeking out when open */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 82%;
+      background: #FFFDF8;
+      border: 1px solid #F0DEC6;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Caveat', cursive;
+      color: #9B2839;
+      font-size: 1.4rem;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .envelope-container.is-open .envelope-letter-peek {
+      transform: translateY(-58px);
+    }
+    /* Envelope front pocket triangles using clip-path */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 10px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #F4DEC0;
+      clip-path: polygon(0 0, 50% 56%, 0 100%);
+    }
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #EDD1AC;
+      clip-path: polygon(100% 0, 50% 56%, 100% 100%);
+    }
+    .envelope-bottom-flap {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: #F7E5CB;
+      border-radius: 0 0 10px 10px;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      pointer-events: none;
+    }
+    /* Top opening flap */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: #E4C092;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.2s;
+      z-index: 5;
+      border-radius: 10px 10px 0 0;
+    }
+    .envelope-container.is-open .envelope-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    /* Wax Heart Seal */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      background: radial-gradient(circle at 35% 35%, #D94E61, #9B2839);
+      border-radius: 50%;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(155, 40, 57, 0.45), inset 0 2px 4px rgba(255,255,255,0.3);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .envelope-container.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    /* Full Letter Card Paper Texture */
+    .letter-paper {
+      background-color: #FFFDF8;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        rgba(217, 164, 65, 0.16) 32px
+      );
+      border: 1.5px solid #EBD7B8;
+      box-shadow: 0 20px 45px rgba(74, 55, 53, 0.15);
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-8">
+
+  <!-- Soft Falling Snow Background Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Celebration Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Decorative Twinkling Fairy Lights -->
+  <div class="fairy-wire" aria-hidden="true">
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+  </div>
+
+  <!-- Main Centered App Container -->
+  <main class="relative z-20 w-full max-w-xl mx-auto mt-10 mb-8">
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: LOGIN PAGE                                       -->
+    <!-- ========================================================= -->
+    <section id="stage-login" class="stage-panel stage-active cozy-card rounded-3xl p-6 sm:p-9">
+      <!-- Festive Star & Wreath Header -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="relative w-20 h-20 flex items-center justify-center mb-3">
+          <!-- Cute SVG Wreath with Golden Star -->
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-sm">
+            <!-- Wreath ring -->
+            <circle cx="50" cy="54" r="34" fill="none" stroke="#2F5241" stroke-width="11" stroke-dasharray="14 6" stroke-linecap="round"/>
+            <circle cx="50" cy="54" r="34" fill="none" stroke="#3F6E57" stroke-width="7" stroke-dasharray="10 10" stroke-linecap="round" transform="rotate(15 50 54)"/>
+            <!-- Red Berries -->
+            <circle cx="24" cy="40" r="3.5" fill="#C0394D"/>
+            <circle cx="76" cy="42" r="3.5" fill="#C0394D"/>
+            <circle cx="30" cy="76" r="3.5" fill="#C0394D"/>
+            <circle cx="70" cy="76" r="3.5" fill="#C0394D"/>
+            <circle cx="50" cy="88" r="3.5" fill="#C0394D"/>
+            <!-- Little Red Bow at bottom -->
+            <path d="M50 84 C40 76, 36 86, 46 88 C38 92, 42 98, 50 90 C58 98, 62 92, 54 88 C64 86, 60 76, 50 84 Z" fill="#C0394D"/>
+            <!-- Glowing Christmas Star at top -->
+            <path d="M50 6 L54.5 16.5 L66 17.5 L57 25 L59.8 36 L50 30 L40.2 36 L43 25 L34 17.5 L45.5 16.5 Z" fill="#D9A441" stroke="#FFF8F0" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-berry tracking-tight">
+          A Christmas Secret ✨
+        </h1>
+        <p class="text-sm sm:text-base text-cocoa/80 mt-1.5">
+          Only my favorite person can unlock this page.
+        </p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-4" novalidate>
+        <div>
+          <label for="username-input" class="block text-sm font-semibold text-cocoa mb-1.5 ml-1">
+            Username:
+          </label>
+          <input
+            type="text"
+            id="username-input"
+            placeholder="Type your name..."
+            autocomplete="off"
+            class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-gold/40 text-cocoa placeholder-cocoa/40 focus:outline-none focus:ring-2 focus:ring-berry/40 focus:border-berry transition shadow-sm"
+          />
+        </div>
+
+        <div>
+          <label for="password-input" class="block text-sm font-semibold text-cocoa mb-1.5 ml-1">
+            password(anniversarry):
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="password-input"
+              placeholder="e.g., september 15 2023"
+              autocomplete="off"
+              class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-gold/40 text-cocoa placeholder-cocoa/40 focus:outline-none focus:ring-2 focus:ring-berry/40 focus:border-berry transition shadow-sm"
+            />
+          </div>
+          <p class="text-xs text-cocoa/60 mt-1.5 ml-1">
+            Hint: The month, day, and year our story began 💛
+          </p>
+        </div>
+
+        <!-- Inline Error Message Box (never uses alert) -->
+        <div
+          id="login-error"
+          class="hidden rounded-2xl bg-red-50 border border-red-200 px-4 py-2.5 text-sm text-berryDark font-medium text-center"
+          role="alert"
+        ></div>
+
+        <button
+          type="submit"
+          class="w-full mt-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-berry to-berryDark hover:from-berryDark hover:to-berry text-white font-semibold text-base shadow-lg shadow-berry/25 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-2"
+        >
+          <span>Unlock My Heart ✨</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: PROPOSAL PAGE (CAT WITH FLOWERS)                 -->
+    <!-- ========================================================= -->
+    <section id="stage-proposal" class="stage-panel stage-hidden cozy-card rounded-3xl p-5 sm:p-8 text-center">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-goldLight/60 text-cocoa text-xs font-semibold tracking-wide uppercase mb-3 border border-gold/30">
+        <span>🎄</span> December 18 Date Proposal
+      </div>
+
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-berry leading-snug mb-4">
+        Will you be the star of my Christmas? ⭐🎄
+      </h2>
+
+      <!-- Adorable Cat with Roses Image + Answer Box inside/at bottom -->
+      <div class="rounded-3xl bg-gradient-to-b from-[#FFF3E8] to-[#FDE8E8] border-2 border-gold/35 p-4 sm:p-6 shadow-inner relative overflow-hidden">
+
+        <!-- User's Cat with Roses Meme Image -->
+        <!-- NOTE FOR HOSTING (Vercel/GitHub): Keep image_a60eba.jpg in the same folder as index.html -->
+        <div class="w-full max-w-[300px] mx-auto mb-3 cat-bob">
+          <div class="rounded-2xl overflow-hidden bg-white border-2 border-gold/40 shadow-md p-1.5">
+            <img
+              src="image_a60eba.jpg"
+              alt="Cute cat holding a bouquet of red roses for Raiza"
+              class="w-full h-auto rounded-xl object-cover block"
+              onerror="this.onerror=null; this.src='https://placehold.co/400x400/FFF8F0/C0394D?text=Place+image_a60eba.jpg+here';"
+            />
+          </div>
+          <p class="text-[11px] text-cocoa/50 mt-1.5">
+            (Tip: keep <code class="bg-white/70 px-1 rounded">image_a60eba.jpg</code> in the same folder when publishing!)
+          </p>
+        </div>
+
+        <!-- Answer Area attached to the bottom of the bouquet -->
+        <div class="mt-3 pt-4 border-t border-gold/30">
+          <p class="text-sm font-medium text-cocoa/80 mb-3">
+            Choose your answer inside the flowers:
+          </p>
+
+          <!-- The 3 Exact Required Buttons -->
+          <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-4">
+            <button
+              type="button"
+              data-answer="Yes"
+              class="yes-btn w-full sm:w-auto px-5 py-2.5 rounded-full bg-white border-2 border-berry/50 text-berry font-semibold text-sm sm:text-base hover:bg-berry hover:text-white hover:border-berry"
+            >
+              Yes
+            </button>
+            <button
+              type="button"
+              data-answer="yes absolutely"
+              class="yes-btn w-full sm:w-auto px-5 py-2.5 rounded-full bg-blush border-2 border-berry/70 text-berryDark font-semibold text-sm sm:text-base hover:bg-berry hover:text-white hover:border-berry"
+            >
+              yes absolutely
+            </button>
+            <button
+              type="button"
+              data-answer="YESSS OF COURSEEE"
+              class="yes-btn w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-berry to-berryDark text-white font-bold text-sm sm:text-base shadow-md shadow-berry/25 border-2 border-berry"
+            >
+              YESSS OF COURSEEE
+            </button>
+          </div>
+
+          <!-- Optional Custom Reply Text Box -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-md mx-auto">
+            <input
+              type="text"
+              id="custom-reply-input"
+              placeholder="Or type your answer here... 💌"
+              class="flex-1 px-4 py-2.5 rounded-full bg-white/95 border border-gold/40 text-sm text-cocoa placeholder-cocoa/45 focus:outline-none focus:ring-2 focus:ring-berry/35"
+            />
+            <button
+              type="button"
+              id="custom-reply-btn"
+              class="px-5 py-2.5 rounded-full bg-pine hover:bg-pine/90 text-white text-sm font-semibold transition shadow-sm"
+            >
+              Send 💖
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: THANK YOU & INTERACTIVE ENVELOPE LETTER          -->
+    <!-- ========================================================= -->
+    <section id="stage-thankyou" class="stage-panel stage-hidden cozy-card rounded-3xl p-6 sm:p-9 text-center">
+
+      <!-- Echo her chosen answer -->
+      <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blush border border-berry/25 text-berryDark text-xs sm:text-sm font-semibold mb-3">
+        <span>She said:</span>
+        <span id="chosen-answer-display" class="italic"></span>
+      </div>
+
+      <!-- Happy Jumping Cute Character (Teddy Bear with heart particles) -->
+      <div class="relative w-44 h-40 mx-auto mb-1">
+        <svg viewBox="0 0 200 185" class="w-full h-full happy-jump" role="img" aria-label="Happy cute bear waving and jumping with joy">
+          <!-- Floating Hearts -->
+          <path class="sparkle-1" d="M36 52 C36 46, 44 46, 44 52 C44 46, 52 46, 52 52 C52 60, 44 65, 44 65 C44 65, 36 60, 36 52 Z" fill="#C0394D"/>
+          <path class="sparkle-2" d="M150 38 C150 33, 157 33, 157 38 C157 33, 164 33, 164 38 C164 45, 157 49, 157 49 C157 49, 150 45, 150 38 Z" fill="#D94E61"/>
+          <path class="sparkle-3" d="M168 78 C168 74, 173 74, 173 78 C173 74, 178 74, 178 78 C178 83, 173 86, 173 86 C173 86, 168 83, 168 78 Z" fill="#D9A441"/>
+
+          <!-- Bear Ears -->
+          <circle cx="72" cy="58" r="16" fill="#C99A73"/>
+          <circle cx="72" cy="58" r="9" fill="#E9C8AA"/>
+          <circle cx="128" cy="58" r="16" fill="#C99A73"/>
+          <circle cx="128" cy="58" r="9" fill="#E9C8AA"/>
+
+          <!-- Waving Right Arm -->
+          <g class="wave-arm">
+            <ellipse cx="148" cy="112" rx="12" ry="22" fill="#C99A73" transform="rotate(35 148 112)"/>
+          </g>
+          <!-- Left Arm -->
+          <ellipse cx="56" cy="128" rx="12" ry="20" fill="#C99A73" transform="rotate(28 56 128)"/>
+
+          <!-- Bear Body -->
+          <ellipse cx="100" cy="140" rx="38" ry="34" fill="#C99A73"/>
+          <ellipse cx="100" cy="144" rx="23" ry="21" fill="#E9C8AA"/>
+
+          <!-- Cute Red Christmas Scarf -->
+          <path d="M68 116 Q100 130 132 116 L130 128 Q100 140 70 128 Z" fill="#C0394D"/>
+          <rect x="78" y="124" width="12" height="24" rx="4" fill="#C0394D"/>
+          <rect x="78" y="140" width="12" height="5" rx="2" fill="#D9A441"/>
+
+          <!-- Bear Head -->
+          <ellipse cx="100" cy="86" rx="40" ry="34" fill="#C99A73"/>
+          <!-- Snout -->
+          <ellipse cx="100" cy="94" rx="17" ry="13" fill="#F4DFC8"/>
+          <!-- Happy Curved Eyes -->
+          <path d="M77 82 Q83 74 89 82" stroke="#4A3735" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M111 82 Q117 74 123 82" stroke="#4A3735" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="70" cy="93" rx="7" ry="4.5" fill="#E88D96" opacity="0.7"/>
+          <ellipse cx="130" cy="93" rx="7" ry="4.5" fill="#E88D96" opacity="0.7"/>
+          <!-- Nose & Big Smile -->
+          <ellipse cx="100" cy="89" rx="5.5" ry="4" fill="#4A3735"/>
+          <path d="M92 97 Q100 105 108 97" stroke="#4A3735" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-berry mb-1.5">
+        Thank you, baby! Merry Christmas! ❤️🎄
+      </h2>
+      <p class="text-sm sm:text-base text-cocoa/80 mb-7">
+        You just made my whole Christmas shine brighter, Raiza! ✨
+      </p>
+
+      <!-- Envelope Prompt -->
+      <p id="envelope-prompt" class="text-sm font-semibold text-berryDark mb-4 animate-pulse">
+        Click to open my letter 💌
+      </p>
+
+      <!-- Interactive Sealed Envelope -->
+      <div class="envelope-wrapper mb-6" id="envelope-trigger" role="button" tabindex="0" aria-label="Click to open love letter envelope">
+        <div class="envelope-container" id="envelope-box">
+          <div class="envelope-letter-peek">
+            <span>For Raiza ✨</span>
+          </div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-bottom-flap"></div>
+          <div class="envelope-top-flap"></div>
+          <div class="wax-seal">
+            <!-- Heart icon inside wax seal -->
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-cream fill-current">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opened Handwritten Love Letter Card -->
+      <div id="love-letter-card" class="hidden mt-6 text-left letter-paper rounded-2xl p-6 sm:p-8 relative transition-all duration-700">
+        <div class="flex items-center justify-between border-b border-gold/30 pb-3 mb-4">
+          <span class="font-hand text-xl text-berryDark font-semibold">December 18, 2026</span>
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🎄⭐</span>
+            <button
+              type="button"
+              id="close-letter-btn"
+              class="text-xs font-semibold text-cocoa/60 hover:text-berry bg-blush/70 hover:bg-blush px-2.5 py-1 rounded-full transition"
+              title="Close and re-fold letter"
+            >
+              Close ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Proofread Love Letter Content -->
+        <div
+          id="letter-text"
+          class="font-hand text-2xl sm:text-[1.6rem] leading-[2rem] text-cocoa whitespace-pre-line focus:outline-none focus:ring-2 focus:ring-gold/40 rounded-lg p-1"
+          contenteditable="false"
+        >Hello baby, Merry Christmassssss! I'm so glad we get to celebrate another Pasko again, and I'm so happy that I get to spend it with you. Even though we don't actually see each other sa Pasko, I'm still so happy pa rin because of how we celebrate it early and together, kahit papano. I know this year has been so tough on us both, and this will be the last month of the year for us to celebrate uli before we hop into the next year. Dami nating na-face na challenges—both in our relationship, our families, our acads, and our hobbies. We've lost so many things this year, but we've also gained more. There will never be a better way to end this year than being with you pa rin. Lapit na tayo mag-five years, baby, and both of us are lapit na grumaduate. I'm so excited for the part where I can hanap na a job and work to get sahod. I'm so happy we get to see each other grow, and I know we will be growing more. Thank you for being a wonderful partner, baby, once again—for every day of the week, every hour of the day, every week of the month, and every month of the year. I'll forever love you, and I'll forever adore you through thick and thin, baby. Thank you so muchh!</div>
+
+        <!-- Subtle Customize / Edit Letter Controls for Josh -->
+        <div class="mt-6 pt-3 border-t border-gold/25 flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            id="toggle-edit-btn"
+            class="text-xs font-medium text-cocoa/60 hover:text-berry underline underline-offset-2 transition"
+          >
+            Edit letter
+          </button>
+          <button
+            type="button"
+            id="replay-confetti-btn"
+            class="text-xs font-semibold text-berry hover:text-berryDark bg-blush px-3 py-1 rounded-full transition"
+          >
+            More sparkles ✨
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Replay Button -->
+      <div class="mt-6">
+        <button
+          type="button"
+          id="restart-btn"
+          class="text-xs text-cocoa/50 hover:text-cocoa transition"
+        >
+          ↺ Replay from start
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /***********************************************************
+     * 1. SOFT FALLING SNOW CANVAS ANIMATION
+     ***********************************************************/
+    const snowCanvas = document.getElementById('snow-canvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+
+    function resizeSnowCanvas() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function createSnowflakes() {
+      const count = Math.min(80, Math.floor(window.innerWidth / 16));
+      snowflakes = [];
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: Math.random() * 3.2 + 1.2,
+          d: Math.random() * 0.9 + 0.35,
+          drift: Math.random() * 0.6 - 0.3,
+          opacity: Math.random() * 0.55 + 0.3,
+        });
+      }
+    }
+
+    function animateSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      for (let i = 0; i < snowflakes.length; i++) {
+        const f = snowflakes[i];
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+        snowCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        snowCtx.fill();
+
+        f.y += f.d;
+        f.x += f.drift + Math.sin(f.y * 0.015) * 0.25;
+
+        if (f.y > snowCanvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = snowCanvas.width + 5;
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeSnowCanvas();
+      resizeConfettiCanvas();
+    });
+
+    /***********************************************************
+     * 2. CONFETTI / HEARTS / STARS BURST ANIMATION
+     ***********************************************************/
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let confettiRunning = false;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      const colors = ['#C0394D', '#D9A441', '#FB7185', '#FDE047', '#FFF8F0', '#2F5241'];
+      for (let i = 0; i < 110; i++) {
+        particles.push({
+          x: confettiCanvas.width / 2 + (Math.random() - 0.5) * 140,
+          y: confettiCanvas.height * 0.38,
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 1.2) * 11 - 2,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          gravity: 0.22,
+          life: 1,
+          shape: Math.random() > 0.4 ? 'rect' : 'circle',
+        });
+      }
+      if (!confettiRunning) {
+        confettiRunning = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles = particles.filter((p) => p.life > 0.02);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.rotation += p.vRot;
+        p.life -= 0.008;
+
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.globalAlpha = Math.max(0, p.life);
+        confettiCtx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        } else {
+          confettiCtx.beginPath();
+          confettiCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          confettiCtx.fill();
+        }
+        confettiCtx.restore();
+      }
+
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRunning = false;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /***********************************************************
+     * 3. STAGE NAVIGATION & INTERACTIVITY
+     ***********************************************************/
+    const stageLogin = document.getElementById('stage-login');
+    const stageProposal = document.getElementById('stage-proposal');
+    const stageThankYou = document.getElementById('stage-thankyou');
+
+    function showStage(target) {
+      [stageLogin, stageProposal, stageThankYou].forEach((el) => {
+        el.classList.remove('stage-active');
+        el.classList.add('stage-hidden');
+      });
+      target.classList.remove('stage-hidden');
+      target.classList.add('stage-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- STAGE 1: LOGIN VALIDATION ---
+    const loginForm = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username-input');
+    const passwordInput = document.getElementById('password-input');
+    const loginError = document.getElementById('login-error');
+
+    function isValidPassword(raw) {
+      // Normalize: lowercase, remove commas, collapse extra spaces
+      const cleaned = raw.trim().toLowerCase().replace(/,/g, '').replace(/\s+/g, ' ');
+      const accepted = [
+        'september 15 2023',
+        'sept 15 2023',
+        '09/15/2023',
+        '9/15/2023',
+        '09-15-2023',
+        '9-15-2023',
+        '09 15 2023',
+        '15 september 2023',
+      ];
+      return accepted.includes(cleaned);
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userVal = usernameInput.value.trim().toLowerCase();
+      const passVal = passwordInput.value;
+
+      if (userVal !== 'raiza') {
+        showLoginError('Hmm, this secret page is only for Raiza! 💕');
+        return;
+      }
+
+      if (!isValidPassword(passVal)) {
+        showLoginError('Hmm, try our special day! (Hint: september 15 2023) ✨');
+        return;
+      }
+
+      // Success! Hide error & move to Proposal Page
+      loginError.classList.add('hidden');
+      showStage(stageProposal);
+    });
+
+    function showLoginError(msg) {
+      loginError.textContent = msg;
+      loginError.classList.remove('hidden');
+      stageLogin.classList.remove('animate-shake');
+      // Force reflow to restart shake animation
+      void stageLogin.offsetWidth;
+      stageLogin.classList.add('animate-shake');
+    }
+
+    // --- STAGE 2: PROPOSAL ANSWER HANDLING ---
+    const answerButtons = document.querySelectorAll('.yes-btn');
+    const customReplyInput = document.getElementById('custom-reply-input');
+    const customReplyBtn = document.getElementById('custom-reply-btn');
+    const chosenAnswerDisplay = document.getElementById('chosen-answer-display');
+
+    function goToThankYou(answerText) {
+      chosenAnswerDisplay.textContent = `"${answerText}"`;
+      showStage(stageThankYou);
+      launchConfetti();
+    }
+
+    answerButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const btnText = btn.getAttribute('data-answer');
+        const note = customReplyInput.value.trim();
+        const combined = note ? `${btnText} — ${note}` : btnText;
+        goToThankYou(combined);
+      });
+    });
+
+    customReplyBtn.addEventListener('click', () => {
+      const note = customReplyInput.value.trim();
+      if (!note) {
+        customReplyInput.focus();
+        return;
+      }
+      goToThankYou(note);
+    });
+
+    customReplyInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        customReplyBtn.click();
+      }
+    });
+
+    // --- STAGE 3: INTERACTIVE ENVELOPE & EDITABLE LETTER ---
+    const envelopeTrigger = document.getElementById('envelope-trigger');
+    const envelopeBox = document.getElementById('envelope-box');
+    const envelopePrompt = document.getElementById('envelope-prompt');
+    const loveLetterCard = document.getElementById('love-letter-card');
+    const closeLetterBtn = document.getElementById('close-letter-btn');
+    const toggleEditBtn = document.getElementById('toggle-edit-btn');
+    const letterText = document.getElementById('letter-text');
+    const replayConfettiBtn = document.getElementById('replay-confetti-btn');
+    const restartBtn = document.getElementById('restart-btn');
+
+    let envelopeOpened = false;
+
+    function openEnvelope() {
+      if (!envelopeOpened) {
+        envelopeOpened = true;
+        envelopeBox.classList.add('is-open');
+        envelopePrompt.textContent = 'My letter for you 💛';
+        envelopePrompt.classList.remove('animate-pulse');
+        setTimeout(() => {
+          loveLetterCard.classList.remove('hidden');
+          loveLetterCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          launchConfetti();
+        }, 420);
+      } else {
+        closeEnvelope();
+      }
+    }
+
+    function closeEnvelope() {
+      envelopeOpened = false;
+      envelopeBox.classList.remove('is-open');
+      loveLetterCard.classList.add('hidden');
+      envelopePrompt.textContent = 'Click to open my letter 💌';
+      envelopePrompt.classList.add('animate-pulse');
+    }
+
+    envelopeTrigger.addEventListener('click', openEnvelope);
+    envelopeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    if (closeLetterBtn) {
+      closeLetterBtn.addEventListener('click', closeEnvelope);
+    }
+
+    // Subtle Edit Letter Toggle for Josh
+    let isEditing = false;
+    toggleEditBtn.addEventListener('click', () => {
+      isEditing = !isEditing;
+      letterText.setAttribute('contenteditable', String(isEditing));
+      if (isEditing) {
+        letterText.focus();
+        toggleEditBtn.textContent = 'Save letter ✓';
+      } else {
+        toggleEditBtn.textContent = 'Edit letter';
+      }
+    });
+
+    replayConfettiBtn.addEventListener('click', launchConfetti);
+
+    restartBtn.addEventListener('click', () => {
+      showStage(stageLogin);
+    });
+
+    // Start background snow on load
+    window.onload = function () {
+      resizeSnowCanvas();
+      resizeConfettiCanvas();
+      createSnowflakes();
+      animateSnow();
+    };
+  </script>
+</body>
+</html>
