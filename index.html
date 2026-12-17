@@ -668,7 +668,49 @@
 
   </main>
 
+  <audio id="bgMusic" src="sparks.mp3" loop preload="auto"></audio>
+
+  <button id="musicToggle" type="button" onclick="toggleMusic()" aria-label="Toggle music" style="position: fixed; bottom: 16px; right: 16px; z-index: 9999; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(20,24,38,0.85); color: #fff; font-size: 13px; cursor: pointer; backdrop-filter: blur(6px);">
+    ♪ Sparks: OFF
+  </button>
+
   <script>
+    /***********************************************************
+     * 0. BACKGROUND MUSIC (SPARKS - COLDPLAY)
+     ***********************************************************/
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let musicPlaying = false;
+
+    function startBgMusic() {
+      if (!bgMusic) return;
+      bgMusic.volume = 0.45;
+      bgMusic.play().then(() => {
+        musicPlaying = true;
+        updateMusicButton();
+      }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        bgMusic.volume = 0.45;
+        bgMusic.play().then(() => {
+          musicPlaying = true;
+          updateMusicButton();
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        musicPlaying = false;
+        updateMusicButton();
+      }
+    }
+
+    function updateMusicButton() {
+      if (!musicToggle) return;
+      musicToggle.textContent = musicPlaying ? '♪ Sparks: ON' : '♪ Sparks: OFF';
+    }
+
     /***********************************************************
      * 1. SOFT FALLING SNOW CANVAS ANIMATION
      ***********************************************************/
@@ -848,8 +890,9 @@
         return;
       }
 
-      // Success! Hide error & move to Proposal Page
+      // Success! Hide error, start music & move to Proposal Page
       loginError.classList.add('hidden');
+      startBgMusic();
       showStage(stageProposal);
     });
 
